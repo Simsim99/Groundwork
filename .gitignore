@@ -1,0 +1,9 @@
+*.tfstate
+*.tfstate.*
+.terraform/
+
+.env
+*.pem
+
+.DS_Store
+*.swp
