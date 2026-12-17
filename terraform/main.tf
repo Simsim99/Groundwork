@@ -1,22 +1,22 @@
 
 resource "docker_network" "public" {
-  name   = "gw_public"
+  name   = "${var.project}_public"
   driver = "bridge"
 }
 
 resource "docker_network" "private" {
-  name     = "gw_private"
+  name     = "${var.project}_private"
   driver   = "bridge"
   internal = false
 }
 
 resource "docker_image" "host" {
-  name         = "python:3.12-slim"
+  name         = var.host_image
   keep_locally = true
 }
 
 resource "docker_container" "front" {
-  name     = "gw_front"
+  name     = "${var.project}_front"
   image    = docker_image.host.image_id
   hostname = "front"
   command  = ["sleep", "infinity"]
@@ -30,13 +30,13 @@ resource "docker_container" "front" {
   }
 
   ports {
-    internal = 80
-    external = 8080
+    internal = var.app_port
+    external = var.front_port
   }
 }
 
 resource "docker_container" "db" {
-  name     = "gw_db"
+  name     = "${var.project}_db"
   image    = docker_image.host.image_id
   hostname = "db"
   command  = ["sleep", "infinity"]
