@@ -18,7 +18,7 @@ In progress. Current state: repository skeleton only.
 
 - [x] Repo bootstrapped (.gitignore, skeleton)
 - [ ] Architecture diagram (docs/architecture.md)
-- [ ] Terraform: network + two hosts
+- [x] Terraform: network + two hosts (R1)
 - [ ] Terraform: variables + outputs
 - [ ] Ansible: generated inventory
 - [ ] Ansible: roles (common, frontend, database)
