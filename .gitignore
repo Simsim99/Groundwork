@@ -1,6 +1,7 @@
 *.tfstate
 *.tfstate.*
 .terraform/
+ansible/inventory.ini
 
 .env
 *.pem
