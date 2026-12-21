@@ -10,7 +10,7 @@ resource "local_file" "ansible_inventory" {
 
     [all:vars]
     ansible_connection=community.docker.docker
-    ansible_python_interpreter=/usr/local/bin/python3
+    ansible_python_interpreter=/usr/bin/python3
   EOT
 
   file_permission = "0644"

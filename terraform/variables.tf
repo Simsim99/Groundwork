@@ -7,7 +7,7 @@ variable "project" {
 variable "host_image" {
   description = "Blank server image both hosts boot from (Ansible decides what they become)"
   type        = string
-  default     = "python:3.12-slim"
+  default     = "debian:bookworm-slim"
 }
 
 variable "front_port" {
