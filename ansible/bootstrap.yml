@@ -1,17 +1,25 @@
-- name: Bootstrap python3 on fresh containers
+
+- name: Bootstrap Python and APT support
   hosts: all
-  gather_facts: false          # gathering facts is itself a Python run — off until Python exists
+  gather_facts: false
+
   tasks:
-    - name: Check whether python3 already exists
+    - name: Check whether Python exists
       ansible.builtin.raw: test -e /usr/bin/python3
       register: python_check
-      changed_when: false       # a check changes nothing
-      failed_when: false        # rc=1 means "missing", not "failure"
+      changed_when: false
+      failed_when: false
 
-    - name: Update apt index (only if python3 missing)
+    - name: Check whether python3-apt is installed
+      ansible.builtin.raw: dpkg-query -W -f='${Status}' python3-apt 2>/dev/null | grep -q 'install ok installed'
+      register: apt_python_check
+      changed_when: false
+      failed_when: false
+
+    - name: Update apt package index if a prerequisite is missing
       ansible.builtin.raw: apt-get update
-      when: python_check.rc != 0
+      when: python_check.rc != 0 or apt_python_check.rc != 0
 
-    - name: Install python3 (only if missing)
-      ansible.builtin.raw: apt-get install -y python3
-      when: python_check.rc != 0
+    - name: Install Python and python3-apt if either is missing
+      ansible.builtin.raw: apt-get install -y python3 python3-apt
+      when: python_check.rc != 0 or apt_python_check.rc != 0
