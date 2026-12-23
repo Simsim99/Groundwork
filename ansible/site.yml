@@ -1,0 +1,7 @@
+# Layer 1. Runs AFTER bootstrap.yml (layer 0) has put Python on every host.
+
+- name: Configure all hosts
+  hosts: all
+  gather_facts: true          # affordable now — facts are a Python activity
+  roles:
+    - common
