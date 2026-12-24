@@ -5,3 +5,9 @@
   gather_facts: true          # affordable now — facts are a Python activity
   roles:
     - common
+
+- name: Configure the database host
+  hosts: database
+  gather_facts: true
+  roles:
+       - database
