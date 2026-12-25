@@ -20,6 +20,7 @@ resource "docker_container" "front" {
   image    = docker_image.host.image_id
   hostname = "front"
   command  = ["sleep", "infinity"]
+  restart  = "unless-stopped"
 
   networks_advanced {
     name = docker_network.public.name
@@ -40,6 +41,7 @@ resource "docker_container" "db" {
   image    = docker_image.host.image_id
   hostname = "db"
   command  = ["sleep", "infinity"]
+  restart  = "unless-stopped"
 
   networks_advanced {
     name = docker_network.private.name
