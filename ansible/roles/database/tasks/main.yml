@@ -29,3 +29,56 @@
     block: |
       host  {{ database_app_db }}  {{ database_app_user }}  {{ database_private_cidr }}  scram-sha-256
   notify: Restart PostgreSQL
+
+  # the app identity 
+
+- name: Check whether the app login role exists
+  ansible.builtin.command:
+    argv:
+      - runuser
+      - "-u"
+      - postgres
+      - "--"
+      - psql
+      - "-tAc"
+      - "SELECT 1 FROM pg_roles WHERE rolname='{{ database_app_user }}'"
+  register: app_role_check
+  changed_when: false
+
+- name: Create the app login role
+  ansible.builtin.command:
+    argv:
+      - runuser
+      - "-u"
+      - postgres
+      - "--"
+      - psql
+      - "-tAc"
+      - "CREATE ROLE {{ database_app_user }} LOGIN PASSWORD '{{ database_app_password }}'"
+  when: app_role_check.stdout != '1'
+  no_log: true
+
+- name: Check whether the app database exists
+  ansible.builtin.command:
+    argv:
+      - runuser
+      - "-u"
+      - postgres
+      - "--"
+      - psql
+      - "-tAc"
+      - "SELECT 1 FROM pg_database WHERE datname='{{ database_app_db }}'"
+  register: app_db_check
+  changed_when: false
+
+- name: Create the app database
+  ansible.builtin.command:
+    argv:
+      - runuser
+      - "-u"
+      - postgres
+      - "--"
+      - psql
+      - "-tAc"
+      - "CREATE DATABASE {{ database_app_db }} OWNER {{ database_app_user }}"
+  when: app_db_check.stdout != '1'

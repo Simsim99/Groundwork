@@ -9,5 +9,37 @@
 - name: Configure the database host
   hosts: database
   gather_facts: true
+  vars_files:
+    - secrets.yml
   roles:
     - database
+
+- name: Prove the front host reaches the database
+  hosts: front
+  gather_facts: false
+  vars_files:
+    - secrets.yml
+  tasks:
+    - name: Install the postgres client
+      ansible.builtin.apt:
+        name: postgresql-client
+        state: present
+        update_cache: true
+        cache_valid_time: 3600
+
+    - name: Log in as the app user over the private network
+      ansible.builtin.command:
+        argv:
+          - psql
+          - "-h"
+          - gw_db
+          - "-U"
+          - "{{ database_app_user }}"
+          - "-d"
+          - "{{ database_app_db }}"
+          - "-tAc"
+          - "SELECT 'two-tier-ok'"
+      environment:
+        PGPASSWORD: "{{ database_app_password }}"
+      register: login_proof
+      changed_when: false

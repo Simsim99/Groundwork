@@ -7,4 +7,4 @@ ansible/inventory.ini
 *.pem
 
 .DS_Store
-*.swp
+ansible/secrets.yml
