@@ -1,0 +1,2 @@
+- name: Restart PostgreSQL
+  ansible.builtin.command: pg_ctlcluster {{ database_pg_version }} main restart

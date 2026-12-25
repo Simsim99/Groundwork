@@ -14,3 +14,18 @@
 - name: Start the cluster if it is down
   ansible.builtin.command: pg_ctlcluster {{ database_pg_version }} main start
   when: cluster_ready.rc != 0
+
+- name: Listen on the container's private interface
+  ansible.builtin.lineinfile:
+    path: /etc/postgresql/{{ database_pg_version }}/main/postgresql.conf
+    regexp: '^#?listen_addresses\s*='
+    line: "listen_addresses = '{{ database_private_ip }}'"
+  notify: Restart PostgreSQL
+
+- name: Admit the app tier from the private network
+  ansible.builtin.blockinfile:
+    path: /etc/postgresql/{{ database_pg_version }}/main/pg_hba.conf
+    marker: "# {mark} groundwork app tier"
+    block: |
+      host  {{ database_app_db }}  {{ database_app_user }}  {{ database_private_cidr }}  scram-sha-256
+  notify: Restart PostgreSQL
