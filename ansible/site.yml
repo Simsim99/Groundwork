@@ -14,6 +14,12 @@
   roles:
     - database
 
+- name: Configure the front host
+  hosts: front
+  gather_facts: true
+  roles:
+    - frontend
+
 - name: Prove the front host reaches the database
   hosts: front
   gather_facts: false

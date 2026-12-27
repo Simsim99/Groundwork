@@ -1,0 +1,22 @@
+- name: Install nginx
+  ansible.builtin.apt:
+    name: nginx
+    state: present
+    update_cache: true
+    cache_valid_time: 3600
+
+- name: Check whether nginx is serving
+  ansible.builtin.command: curl -s -o /dev/null http://localhost:80
+  register: nginx_check
+  changed_when: false
+  failed_when: false
+
+- name: Start nginx if it is not serving
+  ansible.builtin.command: service nginx start
+  when: nginx_check.rc != 0
+
+- name: Serve the landing page
+  ansible.builtin.template:
+    src: index.html.j2
+    dest: /var/www/html/index.html
+    mode: "0644"
