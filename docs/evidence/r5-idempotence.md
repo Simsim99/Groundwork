@@ -9,6 +9,7 @@ reported a change in either run.
 ```
 [0m[1m[32mNo changes.[0m[1m Your infrastructure matches the configuration.[0m
 [0m[1m[32mNo changes.[0m[1m Your infrastructure matches the configuration.[0m
+Apply complete! Resources: 0 added, 0 changed, 0 destroyed.[0m
 PLAY RECAP *********************************************************************
 gw_db                      : ok=2    changed=0    unreachable=0    failed=0    skipped=2    rescued=0    ignored=0   
 gw_front                   : ok=2    changed=0    unreachable=0    failed=0    skipped=2    rescued=0    ignored=0   
@@ -26,6 +27,7 @@ http: OK - public port serves the landing page
 ```
 [0m[1m[32mNo changes.[0m[1m Your infrastructure matches the configuration.[0m
 [0m[1m[32mNo changes.[0m[1m Your infrastructure matches the configuration.[0m
+Apply complete! Resources: 0 added, 0 changed, 0 destroyed.[0m
 PLAY RECAP *********************************************************************
 gw_db                      : ok=2    changed=0    unreachable=0    failed=0    skipped=2    rescued=0    ignored=0   
 gw_front                   : ok=2    changed=0    unreachable=0    failed=0    skipped=2    rescued=0    ignored=0   

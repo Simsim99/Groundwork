@@ -17,11 +17,11 @@ In progress. Current state: repository skeleton only.
 ## Roadmap
 
 - [x] Repo bootstrapped (.gitignore, skeleton)
-- [ ] Architecture diagram (docs/architecture.md)
+- [x] Architecture diagram (docs/architecture.md)
 - [x] Terraform: network + two hosts (R1)
-- [ ] Terraform: variables + outputs
-- [ ] Ansible: generated inventory
-- [ ] Ansible: roles (common, frontend, database)
-- [ ] Idempotence proof (2nd run changes nothing)
-- [ ] Destroy and rebuild from zero
-- [ ] Secrets generated, never typed
+- [x] Terraform: variables + outputs
+- [x] Ansible: generated inventory
+- [x] Ansible: roles (common, frontend, database)
+- [x] Idempotence proof (2nd run changes nothing)
+- [x] Destroy and rebuild from zero
+- [x] Secrets generated, never typed
