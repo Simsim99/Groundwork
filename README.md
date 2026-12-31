@@ -24,4 +24,4 @@ In progress. Current state: repository skeleton only.
 - [x] Ansible: roles (common, frontend, database)
 - [x] Idempotence proof (2nd run changes nothing)
 - [x] Destroy and rebuild from zero
-- [x] Secrets generated, never typed
+- [ ] Secrets generated, never typed
